@@ -2,14 +2,13 @@
 """
 import os, html
 OUT = os.environ.get("OUT", "/home/user/workspace/site/public")
-EFF = "3 October 2026"
-CO = "Gacha Galaxy Labs Inc."
-CO_FULL = "Gacha Galaxy Labs Inc., a company incorporated in Panama"
+EFF = {"terms": "11 December 2026", "privacy": "11 December 2026", "risk-disclosure": "3 October 2026"}
+CO = "Me3 Labs Inc."
 MAIL = '<a href="mailto:Support@gachagalaxy.io">Support@gachagalaxy.io</a>'
 ATTR = ""
 PAGES = {
 "terms": ("Terms of Use", "These terms govern access to and use of Gacha Galaxy products, data, interfaces, and related services.", [
- ("Acceptance of Terms", f"By accessing or using gachagalaxy.io or any Gacha Galaxy service (the \"Service\"), you agree to these terms. The Service is operated by {CO_FULL} (\"Gacha Galaxy\", \"we\", \"us\"). If you use the Service on behalf of a company, you confirm you can accept these terms for it."),
+ ("Acceptance of Terms", f"By accessing or using gachagalaxy.io or any Gacha Galaxy service (the \"Service\"), you agree to these terms. The Service is operated by {CO} (\"Gacha Galaxy\", \"we\", \"us\"). If you use the Service on behalf of a company, you confirm you can accept these terms for it."),
  ("Platform Scope", "Gacha Galaxy provides price data infrastructure for graded collectible cards, including fair-value bands, confidence scores, the Mispricing Scanner and Gacha Mark certificates. Prices shown are asking prices and insured values from public marketplace listings, not completed sales. Site content is informational and does not constitute financial, investment, legal, or tax advice."),
  ("Eligibility", "You must be at least 18 years old, or the age of majority where you are based, to use the Service."),
  ("User Responsibilities", "You are responsible for your account activity, compliance with local laws, and any decisions made using information shown on the platform. Check any price, listing or certificate yourself before you buy, sell or rely on it."),
@@ -29,7 +28,7 @@ PAGES = {
  ("Contact", f"Questions may be sent to {MAIL}."),
 ]),
 "privacy": ("Privacy Policy", "This policy explains the categories of information Gacha Galaxy may process when users visit the site or use app features.", [
- ("Who We Are", f"gachagalaxy.io is operated by {CO_FULL}. We are responsible for the personal information described in this policy."),
+ ("Who We Are", f"gachagalaxy.io is operated by {CO} We are responsible for the personal information described in this policy."),
  ("Information We Process", "The public website and platform do not require an account. When you visit, we and our hosting provider may process technical information such as your IP address, browser type, device, pages viewed and the time of your visit. If you email us, we process your name, email address and anything you choose to send. If you are an approved API partner, we process your contact details and usage of the API."),
  ("How We Use Information", "We use this information to run, secure and improve the Service; to prevent abuse and fraud; to answer your questions; and to meet legal obligations. We do not sell your personal information, and we do not use it for targeted advertising."),
  ("Legal Basis", "Where data protection laws such as the GDPR apply, we rely on our legitimate interests in running and securing the Service, on your consent where we ask for it, and on legal obligations where they apply."),
@@ -87,5 +86,5 @@ TPL = """<!DOCTYPE html>
 for slug, (title, intro, secs) in PAGES.items():
     body = "\n".join(f"                <section>\n                    <h2>{html.escape(h)}</h2>\n                    <p>{p}</p>\n                </section>" for h, p in secs)
     os.makedirs(f"{OUT}/{slug}", exist_ok=True)
-    open(f"{OUT}/{slug}/index.html", "w", encoding="utf-8").write(TPL.format(slug=slug, title=title, intro=intro, eff=EFF, sections=body, attr=ATTR))
+    open(f"{OUT}/{slug}/index.html", "w", encoding="utf-8").write(TPL.format(slug=slug, title=title, intro=intro, eff=EFF[slug], sections=body, attr=ATTR))
     print(slug, len(secs), "sections")

@@ -185,7 +185,7 @@ test('shared header keeps compact Price Check and hides global search only on ca
   assert.equal(a.document.querySelector('#qf').hidden,catalogue,hash);
   assert.equal(a.document.body.classList.contains('catalogue-browse'),catalogue,hash);
  }
- assert.equal(a.document.querySelector('footer .fb span').textContent,'© 2026 GACHA GALAXY LABS INC.');
+ assert.equal(a.document.querySelector('footer .fb span').textContent,'© 2026 Me3 Labs Inc.');
 });
 test('removed borrowing pilot route falls back to lookup with no wallet/transaction surface',async()=>{
  // The view-only pilot section was removed from the live platform; the old URL must not resurrect it.
