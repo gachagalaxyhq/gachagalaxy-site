@@ -31,8 +31,7 @@ function app({hash='#/cards',fail='',hold=''}={}){
 test('default view shows 40 genuine listings, next/previous/clear controls and provenance',async()=>{
  const a=app();await a.run('catalogueBrowse()');
  assert.equal(a.V.querySelectorAll('.catalogue-row').length,40);
- // Provenance ('31,081 decoded listings from 100,877 saved listing records') is no longer rendered on
- // the browse page (see the todo test below); it is still on #/api and every listing detail.
+  assert.ok(a.$('details.catalogue-source'));
   assert.doesNotMatch(a.V.textContent,/have saved scan evidence; .* not processed/);
   assert.equal(a.$('#catalogue-progress').textContent,'31,081 listings · 1–40');
  assert.ok(a.$('#catalogue-prev').hasAttribute('disabled'));
@@ -152,9 +151,10 @@ test('all default, paginated and curated section previews select decoded rows be
 });
 test('catalogue browse is uncluttered: no visible source/decoder jargon',async()=>{
   const a=app();await a.run('catalogueBrowse()');
-  assert.equal(a.$('h1').textContent,'Browse cards');
-  assert.match(a.$('.pg-sub').textContent,/Browse photos, grades and asking prices/);
-  assert.doesNotMatch(a.V.textContent,/Collector Crypt|Successfully decoded only|Separate |Search covers|not live stock|real decoded listings|100,877/);
+   assert.equal(a.$('h1').textContent,'Browse cards');
+   assert.match(a.$('.pg-sub').textContent,/Browse photos, grades and asking prices/);
+   a.$('details.catalogue-source').remove(); // Collapsed content is not visible.
+   assert.doesNotMatch(a.V.textContent,/Collector Crypt|Successfully decoded only|Separate |Search covers|not live stock|real decoded listings|100,877/);
   assert.deepEqual([...a.V.querySelectorAll('.catalogue-links a')].map(a=>a.textContent),['Price comparisons','Gacha Marks']);
   assert.doesNotMatch(a.$('#catalogue-form').textContent,/decoded/);
   assertDecodedTiles(a);
