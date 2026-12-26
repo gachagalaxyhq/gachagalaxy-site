@@ -53,7 +53,7 @@ test('normalized grader/cert dedupes repeated rows without adding chain events',
 test('newer evidence wins over stale live prices, and newer live evidence is retained',async()=>{
  const stale={...oldSix[0],point_usd:1,updated_at:'2099-01-01T00:00:00Z',mark_events:oldSix[0].mark_events.slice(1)};
  const a=await browser([stale]);assert.equal(a.records()[0].point,bundled[0].point);
- const newer=structuredClone(oldSix[0]);newer.point_usd=2001;newer.mark_events[0]={...newer.mark_events[0],published_at:'2026-11-07T20:00:00Z',point_usd:2001,tx:'test-only-newer-evidence'};
+ const newer=structuredClone(oldSix[0]);newer.point_usd=2001;newer.mark_events[0]={...newer.mark_events[0],published_at:new Date(Date.parse(bundled[0].ev[0].t)+86400000).toISOString(),point_usd:2001,tx:'test-only-newer-evidence'};
  const b=await browser([newer]);assert.equal(b.records()[0].point,2001);assert.equal(b.records()[0].ev[0].tx,'test-only-newer-evidence');
  assert.equal(b.records()[0].ev.length,bundled[0].ev.length+1);
 });

@@ -159,8 +159,7 @@ test('catalogue browse is uncluttered: no visible source/decoder jargon',async()
   assert.doesNotMatch(a.$('#catalogue-form').textContent,/decoded/);
   assertDecodedTiles(a);
 });
-// KNOWN PRODUCT GAP (reported): the browse page dropped its collapsed 'Sources and limits' disclosure.
-test('catalogue browse keeps attribution and evidence limits collapsed',{todo:'product gap: catalogueBrowse() no longer renders catalogueProvenance(m)'},async()=>{
+test('catalogue browse keeps attribution and evidence limits collapsed',async()=>{
   const a=app();await a.run('catalogueBrowse()');
   const details=a.$('details.catalogue-source');
   assert.ok(details);assert.equal(details.hasAttribute('open'),false);
@@ -174,8 +173,7 @@ test('catalogue browse keeps attribution and evidence limits collapsed',{todo:'p
 });
 test('catalogue hierarchy places one toolbar above cards and provenance after pagination',async()=>{
  const a=app();await a.run('catalogueBrowse()');
- // Live order: heading, intro (pg-sub), toolbar, results; provenance no longer appended (see todo above).
- assert.deepEqual([...a.V.children].map(el=>el.className||el.id),['catalogue-heading','pg-sub','bar','catalogue-results']);
+  assert.deepEqual([...a.V.children].map(el=>el.className||el.id),['catalogue-heading','pg-sub','bar','catalogue-results','catalogue-source']);
  assert.equal(a.V.querySelectorAll('form[role="search"]').length,1);
  assert.equal(a.$('.catalogue-title #catalogue-progress').textContent,'31,081 listings · 1–40');
  assert.ok(a.$('#catalogue-form #catalogue-query'));assert.ok(a.$('#catalogue-form #catalogue-grader'));
