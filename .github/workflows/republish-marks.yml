@@ -1,11 +1,14 @@
-name: Republish Gacha Marks (testnet, monthly)
+name: Republish Gacha Marks (testnet, age-gated)
 on:
   schedule:
-    - cron: "0 3 1 * *"   # 1st of each month, 10:00 ICT
+    - cron: "23 3 * * *"   # 03:23 UTC; only records at least 27 days old are republished
   workflow_dispatch: {}
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: testnet-mark-republish
+  cancel-in-progress: false
 jobs:
   republish:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
         with:
           node-version: "22"
       - run: npm i --no-save ethers@6
-      - name: Republish all Marks
+      - name: Republish eligible existing Marks
         env:
           TESTNET_BOT_KEYSTORE: ${{ secrets.TESTNET_BOT_KEYSTORE }}
           TESTNET_BOT_PASSPHRASE: ${{ secrets.TESTNET_BOT_PASSPHRASE }}
@@ -28,4 +31,4 @@ jobs:
         run: |
           gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "Gacha Mark republish failed $(date -u '+%d %b')" \
-            --body "Monthly testnet republish failed (often: bot wallet out of test ETH, 0x612548Ee6FaDd7511F271Da37b511576Efb27a1c). Marks expire 30 days after their last publish. Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "The age-gated testnet republish check failed. Marks expire 30 days after their last publish. Check the bot balance and job logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
